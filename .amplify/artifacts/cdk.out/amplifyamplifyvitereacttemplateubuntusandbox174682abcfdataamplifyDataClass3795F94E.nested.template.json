@@ -1,0 +1,2270 @@
+{
+ "Parameters": {
+  "DynamoDBModelTableReadIOPS": {
+   "Type": "Number",
+   "Default": 5,
+   "Description": "The number of read IOPS the table should support."
+  },
+  "DynamoDBModelTableWriteIOPS": {
+   "Type": "Number",
+   "Default": 5,
+   "Description": "The number of write IOPS the table should support."
+  },
+  "DynamoDBBillingMode": {
+   "Type": "String",
+   "Default": "PAY_PER_REQUEST",
+   "AllowedValues": [
+    "PAY_PER_REQUEST",
+    "PROVISIONED"
+   ],
+   "Description": "Configure @model types to create DynamoDB tables with PAY_PER_REQUEST or PROVISIONED billing modes."
+  },
+  "DynamoDBEnablePointInTimeRecovery": {
+   "Type": "String",
+   "Default": "false",
+   "AllowedValues": [
+    "true",
+    "false"
+   ],
+   "Description": "Whether to enable Point in Time Recovery on the table."
+  },
+  "DynamoDBEnableServerSideEncryption": {
+   "Type": "String",
+   "Default": "true",
+   "AllowedValues": [
+    "true",
+    "false"
+   ],
+   "Description": "Enable server side encryption powered by KMS."
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyTableManagerNestedStackAmplifyTableManagerNestedStackResource2E03418COutputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyT2FDEB852": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref": {
+   "Type": "String"
+  }
+ },
+ "Conditions": {
+  "HasEnvironmentParameter": {
+   "Fn::Not": [
+    {
+     "Fn::Equals": [
+      "NONE",
+      "NONE"
+     ]
+    }
+   ]
+  },
+  "ShouldUsePayPerRequestBilling": {
+   "Fn::Equals": [
+    {
+     "Ref": "DynamoDBBillingMode"
+    },
+    "PAY_PER_REQUEST"
+   ]
+  },
+  "ShouldUsePointInTimeRecovery": {
+   "Fn::Equals": [
+    {
+     "Ref": "DynamoDBEnablePointInTimeRecovery"
+    },
+    "true"
+   ]
+  },
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Resources": {
+  "ClassTable": {
+   "Type": "Custom::AmplifyDynamoDBTable",
+   "Properties": {
+    "ServiceToken": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyTableManagerNestedStackAmplifyTableManagerNestedStackResource2E03418COutputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyT2FDEB852"
+    },
+    "tableName": {
+     "Fn::Join": [
+      "",
+      [
+       "Class-",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "-NONE"
+      ]
+     ]
+    },
+    "attributeDefinitions": [
+     {
+      "attributeName": "id",
+      "attributeType": "S"
+     },
+     {
+      "attributeName": "courseId",
+      "attributeType": "S"
+     }
+    ],
+    "keySchema": [
+     {
+      "attributeName": "id",
+      "keyType": "HASH"
+     }
+    ],
+    "globalSecondaryIndexes": [
+     {
+      "indexName": "gsi-Course.classes",
+      "keySchema": [
+       {
+        "attributeName": "courseId",
+        "keyType": "HASH"
+       }
+      ],
+      "projection": {
+       "projectionType": "ALL"
+      },
+      "provisionedThroughput": {
+       "Fn::If": [
+        "ShouldUsePayPerRequestBilling",
+        {
+         "Ref": "AWS::NoValue"
+        },
+        {
+         "ReadCapacityUnits": {
+          "Ref": "DynamoDBModelTableReadIOPS"
+         },
+         "WriteCapacityUnits": {
+          "Ref": "DynamoDBModelTableWriteIOPS"
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "provisionedThroughput": {
+     "Fn::If": [
+      "ShouldUsePayPerRequestBilling",
+      {
+       "Ref": "AWS::NoValue"
+      },
+      {
+       "ReadCapacityUnits": {
+        "Ref": "DynamoDBModelTableReadIOPS"
+       },
+       "WriteCapacityUnits": {
+        "Ref": "DynamoDBModelTableWriteIOPS"
+       }
+      }
+     ]
+    },
+    "sseSpecification": {
+     "sseEnabled": false
+    },
+    "streamSpecification": {
+     "streamViewType": "NEW_AND_OLD_IMAGES"
+    },
+    "deletionProtectionEnabled": false,
+    "allowDestructiveGraphqlSchemaUpdates": true,
+    "replaceTableUponGsiUpdate": true,
+    "pointInTimeRecoverySpecification": {
+     "Fn::If": [
+      "ShouldUsePointInTimeRecovery",
+      {
+       "PointInTimeRecoveryEnabled": true
+      },
+      {
+       "Ref": "AWS::NoValue"
+      }
+     ]
+    },
+    "billingMode": {
+     "Fn::If": [
+      "ShouldUsePayPerRequestBilling",
+      "PAY_PER_REQUEST",
+      {
+       "Ref": "AWS::NoValue"
+      }
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/ClassTable/Default/Default"
+   }
+  },
+  "ClassIAMRole9A676699": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "appsync.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": [
+          "dynamodb:BatchGetItem",
+          "dynamodb:BatchWriteItem",
+          "dynamodb:PutItem",
+          "dynamodb:DeleteItem",
+          "dynamodb:GetItem",
+          "dynamodb:Scan",
+          "dynamodb:Query",
+          "dynamodb:UpdateItem",
+          "dynamodb:ConditionCheckItem",
+          "dynamodb:DescribeTable",
+          "dynamodb:GetRecords",
+          "dynamodb:GetShardIterator"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          {
+           "Fn::Sub": [
+            "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${tablename}",
+            {
+             "tablename": {
+              "Fn::Join": [
+               "",
+               [
+                "Class-",
+                {
+                 "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+                },
+                "-NONE"
+               ]
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "Fn::Sub": [
+            "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${tablename}/*",
+            {
+             "tablename": {
+              "Fn::Join": [
+               "",
+               [
+                "Class-",
+                {
+                 "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+                },
+                "-NONE"
+               ]
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "DynamoDBAccess"
+     }
+    ],
+    "RoleName": {
+     "Fn::Join": [
+      "",
+      [
+       "ClassIAMRole08346a-",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "-NONE"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "amplifyData"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/ClassIAMRole/Resource"
+   }
+  },
+  "ClassDataSource": {
+   "Type": "AWS::AppSync::DataSource",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DynamoDBConfig": {
+     "AwsRegion": {
+      "Ref": "AWS::Region"
+     },
+     "TableName": {
+      "Fn::Select": [
+       1,
+       {
+        "Fn::Split": [
+         "/",
+         {
+          "Fn::Select": [
+           5,
+           {
+            "Fn::Split": [
+             ":",
+             {
+              "Fn::GetAtt": [
+               "ClassTable",
+               "TableArn"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "Name": "ClassTable",
+    "ServiceRoleArn": {
+     "Fn::GetAtt": [
+      "ClassIAMRole9A676699",
+      "Arn"
+     ]
+    },
+    "Type": "AMAZON_DYNAMODB"
+   },
+   "DependsOn": [
+    "ClassIAMRole9A676699"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/ClassDataSource/Resource"
+   }
+  },
+  "QuerygetClasspreAuth0FunctionQuerygetClasspreAuth0FunctionAppSyncFunction289D1CF4": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetClasspreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ffc597e18023b530e6afcbe02cee647d49550fa9e77bd06f1dee09d8b1be8de3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerygetClasspreAuth0Function/QuerygetClasspreAuth0Function.AppSyncFunction"
+   }
+  },
+  "QuerygetClassauth0FunctionQuerygetClassauth0FunctionAppSyncFunctionF5A599A2": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6677b1986afebbf1f4026c57099890e32ab4e450e422c5e3c930b085a73b6b60.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerygetClassauth0Function/QuerygetClassauth0Function.AppSyncFunction"
+   }
+  },
+  "QuerygetClasspostAuth0FunctionQuerygetClasspostAuth0FunctionAppSyncFunction01037DA1": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerygetClasspostAuth0Function/QuerygetClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "QueryGetClassDataResolverFnQueryGetClassDataResolverFnAppSyncFunctionFF9F7F04": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QueryGetClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/08f4d557693d96c1a4efba0f9dc91330e4b19772fd5477c156468843e3d9cb5e.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4c6a2d29f01c6091bd1d9afe16e5849d456c96f17c3b215938c8067399532719.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QueryGetClassDataResolverFn/QueryGetClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "GetClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "getClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "QuerygetClasspreAuth0FunctionQuerygetClasspreAuth0FunctionAppSyncFunction289D1CF4",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerygetClassauth0FunctionQuerygetClassauth0FunctionAppSyncFunctionF5A599A2",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerygetClasspostAuth0FunctionQuerygetClasspostAuth0FunctionAppSyncFunction01037DA1",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QueryGetClassDataResolverFnQueryGetClassDataResolverFnAppSyncFunctionFF9F7F04",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Query\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"getClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "ClassTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Query"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/queryGetClassResolver"
+   }
+  },
+  "QuerylistClassespreAuth0FunctionQuerylistClassespreAuth0FunctionAppSyncFunction87E691A7": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistClassespreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3e81312d4c75951808eda9fcd5f854c1925c0b819de0939f09c4fe2eebb190b8.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerylistClassespreAuth0Function/QuerylistClassespreAuth0Function.AppSyncFunction"
+   }
+  },
+  "QuerylistClassesauth0FunctionQuerylistClassesauth0FunctionAppSyncFunction45058028": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistClassesauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6677b1986afebbf1f4026c57099890e32ab4e450e422c5e3c930b085a73b6b60.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerylistClassesauth0Function/QuerylistClassesauth0Function.AppSyncFunction"
+   }
+  },
+  "QuerylistClassespostAuth0FunctionQuerylistClassespostAuth0FunctionAppSyncFunctionC0552D61": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistClassespostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QuerylistClassespostAuth0Function/QuerylistClassespostAuth0Function.AppSyncFunction"
+   }
+  },
+  "QueryListClassesDataResolverFnQueryListClassesDataResolverFnAppSyncFunction8A59C466": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QueryListClassesDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/9fcbe070ecd3023c5bf5b966fa9584757db9762eef123bad0820bd87591b2174.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/cc01911d0269d4080ea57505dc445dfc315ef7ad85d3d9d4ea1357858bff451d.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/QueryListClassesDataResolverFn/QueryListClassesDataResolverFn.AppSyncFunction"
+   }
+  },
+  "ListClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "listClasses",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "QuerylistClassespreAuth0FunctionQuerylistClassespreAuth0FunctionAppSyncFunction87E691A7",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerylistClassesauth0FunctionQuerylistClassesauth0FunctionAppSyncFunction45058028",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerylistClassespostAuth0FunctionQuerylistClassespostAuth0FunctionAppSyncFunctionC0552D61",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QueryListClassesDataResolverFnQueryListClassesDataResolverFnAppSyncFunction8A59C466",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Query\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"listClasses\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "ClassTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Query"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/queryListClassesResolver"
+   }
+  },
+  "MutationcreateClassinit0FunctionMutationcreateClassinit0FunctionAppSyncFunctionA7527F9C": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateClassinit0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/a183ddccbd956316c38ef97177b8f088ef0826f62023323f5ae6053d348ccffc.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationcreateClassinit0Function/MutationcreateClassinit0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateClasspreAuth0FunctionMutationcreateClasspreAuth0FunctionAppSyncFunction0F8323DC": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateClasspreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/39fb35c6f8e8573ffe3a63ba867cf543b05af129a104b387a44f03c3d85da0c3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationcreateClasspreAuth0Function/MutationcreateClasspreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateClassauth0FunctionMutationcreateClassauth0FunctionAppSyncFunction7D4E1F17": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/163f1e92c10dcaf85e4690f19146fc5a18d1291ad6a6ad84db40c0c36d101fe9.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationcreateClassauth0Function/MutationcreateClassauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateClasspostAuth0FunctionMutationcreateClasspostAuth0FunctionAppSyncFunctionBDFEFF3B": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationcreateClasspostAuth0Function/MutationcreateClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationCreateClassDataResolverFnMutationCreateClassDataResolverFnAppSyncFunctionB1423BE7": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationCreateClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/04d2eab5a1073f77a8b93c1a374b3d049da80ab09f20625de57701927527e5f2.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationCreateClassDataResolverFn/MutationCreateClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "CreateClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "createClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationcreateClassinit0FunctionMutationcreateClassinit0FunctionAppSyncFunctionA7527F9C",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateClasspreAuth0FunctionMutationcreateClasspreAuth0FunctionAppSyncFunction0F8323DC",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateClassauth0FunctionMutationcreateClassauth0FunctionAppSyncFunction7D4E1F17",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateClasspostAuth0FunctionMutationcreateClasspostAuth0FunctionAppSyncFunctionBDFEFF3B",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationCreateClassDataResolverFnMutationCreateClassDataResolverFnAppSyncFunctionB1423BE7",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"createClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "ClassTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/mutationCreateClassResolver"
+   }
+  },
+  "MutationupdateClassinit0FunctionMutationupdateClassinit0FunctionAppSyncFunction7B865C3C": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateClassinit0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/06db846fd14e6fc371f22b12b5545ba8e2dbfeda85d8c8d586c71c282166657b.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationupdateClassinit0Function/MutationupdateClassinit0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateClasspreAuth0FunctionMutationupdateClasspreAuth0FunctionAppSyncFunction5DA54AF1": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateClasspreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/39fb35c6f8e8573ffe3a63ba867cf543b05af129a104b387a44f03c3d85da0c3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationupdateClasspreAuth0Function/MutationupdateClasspreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateClassauth0FunctionMutationupdateClassauth0FunctionAppSyncFunction63F2A09B": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1f5fed297da9c32ae3af922bf3a38ccf23b956078887d16891ec06c20c64722c.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/58a246af4be16a1ddccdbae460faba9ba768ae2655833a75797307311c63ad0f.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationupdateClassauth0Function/MutationupdateClassauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateClasspostAuth0FunctionMutationupdateClasspostAuth0FunctionAppSyncFunction3E379ADC": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationupdateClasspostAuth0Function/MutationupdateClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationUpdateClassDataResolverFnMutationUpdateClassDataResolverFnAppSyncFunction0226CC53": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationUpdateClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/474bf0776ec2164a13191d1a0a9e057154931e4918fea5086f49850d02a5371b.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationUpdateClassDataResolverFn/MutationUpdateClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "UpdateClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "updateClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationupdateClassinit0FunctionMutationupdateClassinit0FunctionAppSyncFunction7B865C3C",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateClasspreAuth0FunctionMutationupdateClasspreAuth0FunctionAppSyncFunction5DA54AF1",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateClassauth0FunctionMutationupdateClassauth0FunctionAppSyncFunction63F2A09B",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateClasspostAuth0FunctionMutationupdateClasspostAuth0FunctionAppSyncFunction3E379ADC",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationUpdateClassDataResolverFnMutationUpdateClassDataResolverFnAppSyncFunction0226CC53",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"updateClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "ClassTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/mutationUpdateClassResolver"
+   }
+  },
+  "MutationdeleteClasspreAuth0FunctionMutationdeleteClasspreAuth0FunctionAppSyncFunctionCA4CE379": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteClasspreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/a2c0f8a4d76f659d130c8a445801845ae9d33e5cc2c5ecd610edc272d4bd46e3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationdeleteClasspreAuth0Function/MutationdeleteClasspreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationdeleteClassauth0FunctionMutationdeleteClassauth0FunctionAppSyncFunctionB57E3609": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1f5fed297da9c32ae3af922bf3a38ccf23b956078887d16891ec06c20c64722c.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/d9026b39b763f6e1ba5a06488ea2fbfe6eb653fb4c7ebeb3d0aafabe2928d34b.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationdeleteClassauth0Function/MutationdeleteClassauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationdeleteClasspostAuth0FunctionMutationdeleteClasspostAuth0FunctionAppSyncFunction9B74FB7D": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationdeleteClasspostAuth0Function/MutationdeleteClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationDeleteClassDataResolverFnMutationDeleteClassDataResolverFnAppSyncFunction1B6B153B": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "ClassDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationDeleteClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4f7907d1209a2c9953a0c053df402c634e359546d70c7cc5c2e8e21ea734880f.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "ClassDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/MutationDeleteClassDataResolverFn/MutationDeleteClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "DeleteClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "deleteClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteClasspreAuth0FunctionMutationdeleteClasspreAuth0FunctionAppSyncFunctionCA4CE379",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteClassauth0FunctionMutationdeleteClassauth0FunctionAppSyncFunctionB57E3609",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteClasspostAuth0FunctionMutationdeleteClasspostAuth0FunctionAppSyncFunction9B74FB7D",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationDeleteClassDataResolverFnMutationDeleteClassDataResolverFnAppSyncFunction1B6B153B",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"deleteClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "ClassTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/mutationDeleteClassResolver"
+   }
+  },
+  "SubscriptiononCreateClassauth0FunctionSubscriptiononCreateClassauth0FunctionAppSyncFunctionB07B9546": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononCreateClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4843bc77043eb1b2460e9b1e3df9218ebee2b5c86adc9e9f789a60b4f3a02049.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononCreateClassauth0Function/SubscriptiononCreateClassauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononCreateClasspostAuth0FunctionSubscriptiononCreateClasspostAuth0FunctionAppSyncFunction1FC48FC9": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononCreateClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononCreateClasspostAuth0Function/SubscriptiononCreateClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnCreateClassDataResolverFnSubscriptionOnCreateClassDataResolverFnAppSyncFunction897AB55B": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnCreateClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptionOnCreateClassDataResolverFn/SubscriptionOnCreateClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononCreateClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onCreateClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononCreateClassauth0FunctionSubscriptiononCreateClassauth0FunctionAppSyncFunctionB07B9546",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononCreateClasspostAuth0FunctionSubscriptiononCreateClasspostAuth0FunctionAppSyncFunction1FC48FC9",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnCreateClassDataResolverFnSubscriptionOnCreateClassDataResolverFnAppSyncFunction897AB55B",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onCreateClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/subscriptionOnCreateClassResolver"
+   }
+  },
+  "SubscriptiononUpdateClassauth0FunctionSubscriptiononUpdateClassauth0FunctionAppSyncFunctionE0C6BF5F": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononUpdateClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4843bc77043eb1b2460e9b1e3df9218ebee2b5c86adc9e9f789a60b4f3a02049.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononUpdateClassauth0Function/SubscriptiononUpdateClassauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononUpdateClasspostAuth0FunctionSubscriptiononUpdateClasspostAuth0FunctionAppSyncFunctionA3F5CEC7": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononUpdateClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononUpdateClasspostAuth0Function/SubscriptiononUpdateClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnUpdateClassDataResolverFnSubscriptionOnUpdateClassDataResolverFnAppSyncFunction5165C838": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnUpdateClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptionOnUpdateClassDataResolverFn/SubscriptionOnUpdateClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononUpdateClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onUpdateClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononUpdateClassauth0FunctionSubscriptiononUpdateClassauth0FunctionAppSyncFunctionE0C6BF5F",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononUpdateClasspostAuth0FunctionSubscriptiononUpdateClasspostAuth0FunctionAppSyncFunctionA3F5CEC7",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnUpdateClassDataResolverFnSubscriptionOnUpdateClassDataResolverFnAppSyncFunction5165C838",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onUpdateClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/subscriptionOnUpdateClassResolver"
+   }
+  },
+  "SubscriptiononDeleteClassauth0FunctionSubscriptiononDeleteClassauth0FunctionAppSyncFunctionA8ECD1AA": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononDeleteClassauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4843bc77043eb1b2460e9b1e3df9218ebee2b5c86adc9e9f789a60b4f3a02049.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononDeleteClassauth0Function/SubscriptiononDeleteClassauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononDeleteClasspostAuth0FunctionSubscriptiononDeleteClasspostAuth0FunctionAppSyncFunctionCEC22470": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononDeleteClasspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptiononDeleteClasspostAuth0Function/SubscriptiononDeleteClasspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnDeleteClassDataResolverFnSubscriptionOnDeleteClassDataResolverFnAppSyncFunctionBB73A745": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnDeleteClassDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/SubscriptionOnDeleteClassDataResolverFn/SubscriptionOnDeleteClassDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononDeleteClassResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onDeleteClass",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononDeleteClassauth0FunctionSubscriptiononDeleteClassauth0FunctionAppSyncFunctionA8ECD1AA",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononDeleteClasspostAuth0FunctionSubscriptiononDeleteClasspostAuth0FunctionAppSyncFunctionCEC22470",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnDeleteClassDataResolverFnSubscriptionOnDeleteClassDataResolverFnAppSyncFunctionBB73A745",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onDeleteClass\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/subscriptionOnDeleteClassResolver"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WOwWrDMAyGn6V3R2tTKOy4puy4jWT3othKcJPIwZJbSsi7j6SjY6dfH/qQ/hzy3QG2G7xJZl2X9b6G6YNEyVWKtjNFw18YcSCluEAR2Hn1gU1JElK0ZIokGoY/bPg5403Ok7szDsHV8I11T0cUMh4HmMrQP+zQ02xwHOXOFqbTqp/qEypWz5P/6T2xXUoUgRvfpohro9/P/ZXibGR/RhFSgbcljOzhmGxHuhSYF/cz6ZjUrOtKsfXczoaDI7jIyzXfwu4VDpuLeJ/FxOoHgvKRP6H25Ac2AQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Class/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "GetAttClassTableStreamArn": {
+   "Description": "Your DynamoDB table StreamArn.",
+   "Value": {
+    "Fn::GetAtt": [
+     "ClassTable",
+     "TableStreamArn"
+    ]
+   },
+   "Export": {
+    "Name": {
+     "Fn::Join": [
+      ":",
+      [
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "GetAtt:ClassTable:StreamArn"
+      ]
+     ]
+    }
+   }
+  },
+  "GetAttClassTableName": {
+   "Description": "Your DynamoDB table name.",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "Class-",
+      {
+       "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+      },
+      "-NONE"
+     ]
+    ]
+   },
+   "Export": {
+    "Name": {
+     "Fn::Join": [
+      ":",
+      [
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "GetAtt:ClassTable:Name"
+      ]
+     ]
+    }
+   }
+  },
+  "amplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassDataSource0ACE15E3Name": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ClassDataSource",
+     "Name"
+    ]
+   }
+  },
+  "amplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassTableD0920A6ETableArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ClassTable",
+     "TableArn"
+    ]
+   }
+  }
+ }
+}

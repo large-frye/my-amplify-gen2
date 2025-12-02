@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import {
-  Cards, Link, StatusIndicator, Box, Pagination, Header, Button, Modal
+  Cards, Link, StatusIndicator, Box, Pagination, Header, Button, Modal, SpaceBetween
 } from "@cloudscape-design/components";
 
 // api
 import { generateClient } from 'aws-amplify/data';
 import { Schema } from '../../amplify/data/resource';
 import { CreateClassWizard } from './CreateClassWizard';
+import BookmarkButton from './BookmarkButton';
 
 const client = generateClient<Schema>();
 
@@ -66,22 +67,25 @@ const ClassCatalog = ({
       }}
       cardDefinition={{
         header: item => (
-          <Link
-            fontSize="heading-m"
-            href={item.id || '#'}
-            onFollow={(e) => {
-                e.preventDefault();
-                setActiveClass(classes.find(element => element.id === e.detail.href));
+          <SpaceBetween direction="horizontal" size="s" alignItems="center">
+            <Link
+              fontSize="heading-m"
+              href={item.id || '#'}
+              onFollow={(e) => {
+                  e.preventDefault();
+                  setActiveClass(classes.find(element => element.id === e.detail.href));
+                }
               }
-            }
-          >
-            <div style={{ 
-              wordBreak: 'break-word',
-              lineHeight: '1.4'
-            }}>
-              {item.name}
-            </div>
-          </Link>
+            >
+              <div style={{ 
+                wordBreak: 'break-word',
+                lineHeight: '1.4'
+              }}>
+                {item.name}
+              </div>
+            </Link>
+            <BookmarkButton classId={item.id} />
+          </SpaceBetween>
         ),
         sections: [
           {

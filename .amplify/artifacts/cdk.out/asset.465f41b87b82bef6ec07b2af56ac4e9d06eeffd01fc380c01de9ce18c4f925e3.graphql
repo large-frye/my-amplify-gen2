@@ -1,0 +1,585 @@
+type Profile @aws_iam @aws_cognito_user_pools {
+  id: String!
+  point: Int
+  userId: String
+  name: String
+  email: String
+  organization: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+type Reward @aws_iam @aws_cognito_user_pools {
+  id: String!
+  point: Int
+  userId: String
+  classId: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  owner: String
+}
+
+type Class @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  name: String!
+  description: String
+  image: String
+  class_flag: Int
+  courseId: ID
+  url: String
+  transcript: String
+  comments: String
+  author: String
+  subtitle: String
+  course: Course
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Course @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  name: String!
+  classes(filter: ModelClassFilterInput, sortDirection: ModelSortDirection, limit: Int, nextToken: String): ModelClassConnection
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+type Comment @aws_iam @aws_cognito_user_pools {
+  id: ID!
+  classId: String
+  content: String
+  commentVersion: String
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+}
+
+input AmplifyAIConversationTurnErrorInput {
+  errorType: String!
+  message: String!
+}
+
+input ModelStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelBooleanInput {
+  ne: Boolean
+  eq: Boolean
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+}
+
+input ModelIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  attributeExists: Boolean
+  attributeType: ModelAttributeTypes
+  size: ModelSizeInput
+}
+
+input ModelSubscriptionStringInput {
+  ne: String
+  eq: String
+  le: String
+  lt: String
+  ge: String
+  gt: String
+  contains: String
+  notContains: String
+  between: [String]
+  beginsWith: String
+  in: [String]
+  notIn: [String]
+}
+
+input ModelSubscriptionIntInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+  in: [Int]
+  notIn: [Int]
+}
+
+input ModelSubscriptionFloatInput {
+  ne: Float
+  eq: Float
+  le: Float
+  lt: Float
+  ge: Float
+  gt: Float
+  between: [Float]
+  in: [Float]
+  notIn: [Float]
+}
+
+input ModelSubscriptionBooleanInput {
+  ne: Boolean
+  eq: Boolean
+}
+
+input ModelSubscriptionIDInput {
+  ne: ID
+  eq: ID
+  le: ID
+  lt: ID
+  ge: ID
+  gt: ID
+  contains: ID
+  notContains: ID
+  between: [ID]
+  beginsWith: ID
+  in: [ID]
+  notIn: [ID]
+}
+
+enum ModelAttributeTypes {
+  binary
+  binarySet
+  bool
+  list
+  map
+  number
+  numberSet
+  string
+  stringSet
+  _null
+}
+
+input ModelSizeInput {
+  ne: Int
+  eq: Int
+  le: Int
+  lt: Int
+  ge: Int
+  gt: Int
+  between: [Int]
+}
+
+enum ModelSortDirection {
+  ASC
+  DESC
+}
+
+type ModelProfileConnection @aws_iam @aws_cognito_user_pools {
+  items: [Profile]!
+  nextToken: String
+}
+
+input ModelProfileFilterInput {
+  id: ModelStringInput
+  point: ModelIntInput
+  userId: ModelStringInput
+  name: ModelStringInput
+  email: ModelStringInput
+  organization: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelProfileFilterInput]
+  or: [ModelProfileFilterInput]
+  not: ModelProfileFilterInput
+  owner: ModelStringInput
+}
+
+type Query {
+  getProfile(id: String!): Profile @aws_iam @aws_cognito_user_pools
+  listProfiles(id: String, filter: ModelProfileFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelProfileConnection @aws_iam @aws_cognito_user_pools
+  getReward(id: String!): Reward @aws_iam @aws_cognito_user_pools
+  listRewards(id: String, filter: ModelRewardFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelRewardConnection @aws_iam @aws_cognito_user_pools
+  getClass(id: ID!): Class @aws_iam @aws_cognito_user_pools
+  listClasses(id: ID, filter: ModelClassFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelClassConnection @aws_iam @aws_cognito_user_pools
+  getCourse(id: ID!): Course @aws_iam @aws_cognito_user_pools
+  listCourses(id: ID, filter: ModelCourseFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCourseConnection @aws_iam @aws_cognito_user_pools
+  getComment(id: ID!): Comment @aws_iam @aws_cognito_user_pools
+  listComments(id: ID, filter: ModelCommentFilterInput, limit: Int, nextToken: String, sortDirection: ModelSortDirection): ModelCommentConnection @aws_iam @aws_cognito_user_pools
+}
+
+input ModelProfileConditionInput {
+  point: ModelIntInput
+  userId: ModelStringInput
+  name: ModelStringInput
+  email: ModelStringInput
+  organization: ModelStringInput
+  and: [ModelProfileConditionInput]
+  or: [ModelProfileConditionInput]
+  not: ModelProfileConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  owner: ModelStringInput
+}
+
+input CreateProfileInput {
+  id: String
+  point: Int
+  userId: String
+  name: String
+  email: String
+  organization: String
+}
+
+input UpdateProfileInput {
+  id: String!
+  point: Int
+  userId: String
+  name: String
+  email: String
+  organization: String
+}
+
+input DeleteProfileInput {
+  id: String!
+}
+
+type Mutation {
+  createProfile(input: CreateProfileInput!, condition: ModelProfileConditionInput): Profile @aws_iam @aws_cognito_user_pools
+  updateProfile(input: UpdateProfileInput!, condition: ModelProfileConditionInput): Profile @aws_iam @aws_cognito_user_pools
+  deleteProfile(input: DeleteProfileInput!, condition: ModelProfileConditionInput): Profile @aws_iam @aws_cognito_user_pools
+  createReward(input: CreateRewardInput!, condition: ModelRewardConditionInput): Reward @aws_iam @aws_cognito_user_pools
+  updateReward(input: UpdateRewardInput!, condition: ModelRewardConditionInput): Reward @aws_iam @aws_cognito_user_pools
+  deleteReward(input: DeleteRewardInput!, condition: ModelRewardConditionInput): Reward @aws_iam @aws_cognito_user_pools
+  createClass(input: CreateClassInput!, condition: ModelClassConditionInput): Class @aws_iam @aws_cognito_user_pools
+  updateClass(input: UpdateClassInput!, condition: ModelClassConditionInput): Class @aws_iam @aws_cognito_user_pools
+  deleteClass(input: DeleteClassInput!, condition: ModelClassConditionInput): Class @aws_iam @aws_cognito_user_pools
+  createCourse(input: CreateCourseInput!, condition: ModelCourseConditionInput): Course @aws_iam @aws_cognito_user_pools
+  updateCourse(input: UpdateCourseInput!, condition: ModelCourseConditionInput): Course @aws_iam @aws_cognito_user_pools
+  deleteCourse(input: DeleteCourseInput!, condition: ModelCourseConditionInput): Course @aws_iam @aws_cognito_user_pools
+  createComment(input: CreateCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+  updateComment(input: UpdateCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+  deleteComment(input: DeleteCommentInput!, condition: ModelCommentConditionInput): Comment @aws_iam @aws_cognito_user_pools
+}
+
+input ModelSubscriptionProfileFilterInput {
+  id: ModelSubscriptionStringInput
+  point: ModelSubscriptionIntInput
+  userId: ModelSubscriptionStringInput
+  name: ModelSubscriptionStringInput
+  email: ModelSubscriptionStringInput
+  organization: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionProfileFilterInput]
+  or: [ModelSubscriptionProfileFilterInput]
+  owner: ModelStringInput
+}
+
+type Subscription {
+  onCreateProfile(filter: ModelSubscriptionProfileFilterInput, owner: String): Profile @aws_subscribe(mutations: ["createProfile"]) @aws_iam @aws_cognito_user_pools
+  onUpdateProfile(filter: ModelSubscriptionProfileFilterInput, owner: String): Profile @aws_subscribe(mutations: ["updateProfile"]) @aws_iam @aws_cognito_user_pools
+  onDeleteProfile(filter: ModelSubscriptionProfileFilterInput, owner: String): Profile @aws_subscribe(mutations: ["deleteProfile"]) @aws_iam @aws_cognito_user_pools
+  onCreateReward(filter: ModelSubscriptionRewardFilterInput, owner: String): Reward @aws_subscribe(mutations: ["createReward"]) @aws_iam @aws_cognito_user_pools
+  onUpdateReward(filter: ModelSubscriptionRewardFilterInput, owner: String): Reward @aws_subscribe(mutations: ["updateReward"]) @aws_iam @aws_cognito_user_pools
+  onDeleteReward(filter: ModelSubscriptionRewardFilterInput, owner: String): Reward @aws_subscribe(mutations: ["deleteReward"]) @aws_iam @aws_cognito_user_pools
+  onCreateClass(filter: ModelSubscriptionClassFilterInput): Class @aws_subscribe(mutations: ["createClass"]) @aws_iam @aws_cognito_user_pools
+  onUpdateClass(filter: ModelSubscriptionClassFilterInput): Class @aws_subscribe(mutations: ["updateClass"]) @aws_iam @aws_cognito_user_pools
+  onDeleteClass(filter: ModelSubscriptionClassFilterInput): Class @aws_subscribe(mutations: ["deleteClass"]) @aws_iam @aws_cognito_user_pools
+  onCreateCourse(filter: ModelSubscriptionCourseFilterInput): Course @aws_subscribe(mutations: ["createCourse"]) @aws_iam @aws_cognito_user_pools
+  onUpdateCourse(filter: ModelSubscriptionCourseFilterInput): Course @aws_subscribe(mutations: ["updateCourse"]) @aws_iam @aws_cognito_user_pools
+  onDeleteCourse(filter: ModelSubscriptionCourseFilterInput): Course @aws_subscribe(mutations: ["deleteCourse"]) @aws_iam @aws_cognito_user_pools
+  onCreateComment(filter: ModelSubscriptionCommentFilterInput): Comment @aws_subscribe(mutations: ["createComment"]) @aws_iam @aws_cognito_user_pools
+  onUpdateComment(filter: ModelSubscriptionCommentFilterInput): Comment @aws_subscribe(mutations: ["updateComment"]) @aws_iam @aws_cognito_user_pools
+  onDeleteComment(filter: ModelSubscriptionCommentFilterInput): Comment @aws_subscribe(mutations: ["deleteComment"]) @aws_iam @aws_cognito_user_pools
+}
+
+type ModelRewardConnection @aws_iam @aws_cognito_user_pools {
+  items: [Reward]!
+  nextToken: String
+}
+
+input ModelRewardFilterInput {
+  id: ModelStringInput
+  point: ModelIntInput
+  userId: ModelStringInput
+  classId: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelRewardFilterInput]
+  or: [ModelRewardFilterInput]
+  not: ModelRewardFilterInput
+  owner: ModelStringInput
+}
+
+input ModelRewardConditionInput {
+  point: ModelIntInput
+  userId: ModelStringInput
+  classId: ModelStringInput
+  and: [ModelRewardConditionInput]
+  or: [ModelRewardConditionInput]
+  not: ModelRewardConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  owner: ModelStringInput
+}
+
+input CreateRewardInput {
+  id: String
+  point: Int
+  userId: String
+  classId: String
+}
+
+input UpdateRewardInput {
+  id: String!
+  point: Int
+  userId: String
+  classId: String
+}
+
+input DeleteRewardInput {
+  id: String!
+}
+
+input ModelSubscriptionRewardFilterInput {
+  id: ModelSubscriptionStringInput
+  point: ModelSubscriptionIntInput
+  userId: ModelSubscriptionStringInput
+  classId: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionRewardFilterInput]
+  or: [ModelSubscriptionRewardFilterInput]
+  owner: ModelStringInput
+}
+
+type ModelClassConnection @aws_iam @aws_cognito_user_pools {
+  items: [Class]!
+  nextToken: String
+}
+
+input ModelClassFilterInput {
+  id: ModelIDInput
+  name: ModelStringInput
+  description: ModelStringInput
+  image: ModelStringInput
+  class_flag: ModelIntInput
+  courseId: ModelIDInput
+  url: ModelStringInput
+  transcript: ModelStringInput
+  comments: ModelStringInput
+  author: ModelStringInput
+  subtitle: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelClassFilterInput]
+  or: [ModelClassFilterInput]
+  not: ModelClassFilterInput
+}
+
+input ModelClassConditionInput {
+  name: ModelStringInput
+  description: ModelStringInput
+  image: ModelStringInput
+  class_flag: ModelIntInput
+  courseId: ModelIDInput
+  url: ModelStringInput
+  transcript: ModelStringInput
+  comments: ModelStringInput
+  author: ModelStringInput
+  subtitle: ModelStringInput
+  and: [ModelClassConditionInput]
+  or: [ModelClassConditionInput]
+  not: ModelClassConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+}
+
+input CreateClassInput {
+  id: ID
+  name: String!
+  description: String
+  image: String
+  class_flag: Int
+  courseId: ID
+  url: String
+  transcript: String
+  comments: String
+  author: String
+  subtitle: String
+}
+
+input UpdateClassInput {
+  id: ID!
+  name: String
+  description: String
+  image: String
+  class_flag: Int
+  courseId: ID
+  url: String
+  transcript: String
+  comments: String
+  author: String
+  subtitle: String
+}
+
+input DeleteClassInput {
+  id: ID!
+}
+
+input ModelSubscriptionClassFilterInput {
+  id: ModelSubscriptionIDInput
+  name: ModelSubscriptionStringInput
+  description: ModelSubscriptionStringInput
+  image: ModelSubscriptionStringInput
+  class_flag: ModelSubscriptionIntInput
+  courseId: ModelSubscriptionIDInput
+  url: ModelSubscriptionStringInput
+  transcript: ModelSubscriptionStringInput
+  comments: ModelSubscriptionStringInput
+  author: ModelSubscriptionStringInput
+  subtitle: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionClassFilterInput]
+  or: [ModelSubscriptionClassFilterInput]
+}
+
+type ModelCourseConnection @aws_iam @aws_cognito_user_pools {
+  items: [Course]!
+  nextToken: String
+}
+
+input ModelCourseFilterInput {
+  id: ModelIDInput
+  name: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelCourseFilterInput]
+  or: [ModelCourseFilterInput]
+  not: ModelCourseFilterInput
+}
+
+input ModelCourseConditionInput {
+  name: ModelStringInput
+  and: [ModelCourseConditionInput]
+  or: [ModelCourseConditionInput]
+  not: ModelCourseConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+}
+
+input CreateCourseInput {
+  id: ID
+  name: String!
+}
+
+input UpdateCourseInput {
+  id: ID!
+  name: String
+}
+
+input DeleteCourseInput {
+  id: ID!
+}
+
+input ModelSubscriptionCourseFilterInput {
+  id: ModelSubscriptionIDInput
+  name: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionCourseFilterInput]
+  or: [ModelSubscriptionCourseFilterInput]
+}
+
+type ModelCommentConnection @aws_iam @aws_cognito_user_pools {
+  items: [Comment]!
+  nextToken: String
+}
+
+input ModelCommentFilterInput {
+  id: ModelIDInput
+  classId: ModelStringInput
+  content: ModelStringInput
+  commentVersion: ModelStringInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+  and: [ModelCommentFilterInput]
+  or: [ModelCommentFilterInput]
+  not: ModelCommentFilterInput
+}
+
+input ModelCommentConditionInput {
+  classId: ModelStringInput
+  content: ModelStringInput
+  commentVersion: ModelStringInput
+  and: [ModelCommentConditionInput]
+  or: [ModelCommentConditionInput]
+  not: ModelCommentConditionInput
+  createdAt: ModelStringInput
+  updatedAt: ModelStringInput
+}
+
+input CreateCommentInput {
+  id: ID
+  classId: String
+  content: String
+  commentVersion: String
+}
+
+input UpdateCommentInput {
+  id: ID!
+  classId: String
+  content: String
+  commentVersion: String
+}
+
+input DeleteCommentInput {
+  id: ID!
+}
+
+input ModelSubscriptionCommentFilterInput {
+  id: ModelSubscriptionIDInput
+  classId: ModelSubscriptionStringInput
+  content: ModelSubscriptionStringInput
+  commentVersion: ModelSubscriptionStringInput
+  createdAt: ModelSubscriptionStringInput
+  updatedAt: ModelSubscriptionStringInput
+  and: [ModelSubscriptionCommentFilterInput]
+  or: [ModelSubscriptionCommentFilterInput]
+}

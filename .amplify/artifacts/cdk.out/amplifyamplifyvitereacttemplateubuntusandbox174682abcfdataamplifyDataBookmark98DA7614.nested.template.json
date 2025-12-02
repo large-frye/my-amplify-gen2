@@ -1,0 +1,2311 @@
+{
+ "Parameters": {
+  "DynamoDBModelTableReadIOPS": {
+   "Type": "Number",
+   "Default": 5,
+   "Description": "The number of read IOPS the table should support."
+  },
+  "DynamoDBModelTableWriteIOPS": {
+   "Type": "Number",
+   "Default": 5,
+   "Description": "The number of write IOPS the table should support."
+  },
+  "DynamoDBBillingMode": {
+   "Type": "String",
+   "Default": "PAY_PER_REQUEST",
+   "AllowedValues": [
+    "PAY_PER_REQUEST",
+    "PROVISIONED"
+   ],
+   "Description": "Configure @model types to create DynamoDB tables with PAY_PER_REQUEST or PROVISIONED billing modes."
+  },
+  "DynamoDBEnablePointInTimeRecovery": {
+   "Type": "String",
+   "Default": "false",
+   "AllowedValues": [
+    "true",
+    "false"
+   ],
+   "Description": "Whether to enable Point in Time Recovery on the table."
+  },
+  "DynamoDBEnableServerSideEncryption": {
+   "Type": "String",
+   "Default": "true",
+   "AllowedValues": [
+    "true",
+    "false"
+   ],
+   "Description": "Enable server side encryption powered by KMS."
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyTableManagerNestedStackAmplifyTableManagerNestedStackResource2E03418COutputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyT2FDEB852": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref": {
+   "Type": "String"
+  }
+ },
+ "Conditions": {
+  "HasEnvironmentParameter": {
+   "Fn::Not": [
+    {
+     "Fn::Equals": [
+      "NONE",
+      "NONE"
+     ]
+    }
+   ]
+  },
+  "ShouldUsePayPerRequestBilling": {
+   "Fn::Equals": [
+    {
+     "Ref": "DynamoDBBillingMode"
+    },
+    "PAY_PER_REQUEST"
+   ]
+  },
+  "ShouldUsePointInTimeRecovery": {
+   "Fn::Equals": [
+    {
+     "Ref": "DynamoDBEnablePointInTimeRecovery"
+    },
+    "true"
+   ]
+  },
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Resources": {
+  "BookmarkTable": {
+   "Type": "Custom::AmplifyDynamoDBTable",
+   "Properties": {
+    "ServiceToken": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyTableManagerNestedStackAmplifyTableManagerNestedStackResource2E03418COutputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataAmplifyT2FDEB852"
+    },
+    "tableName": {
+     "Fn::Join": [
+      "",
+      [
+       "Bookmark-",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "-NONE"
+      ]
+     ]
+    },
+    "attributeDefinitions": [
+     {
+      "attributeName": "id",
+      "attributeType": "S"
+     }
+    ],
+    "keySchema": [
+     {
+      "attributeName": "id",
+      "keyType": "HASH"
+     }
+    ],
+    "provisionedThroughput": {
+     "Fn::If": [
+      "ShouldUsePayPerRequestBilling",
+      {
+       "Ref": "AWS::NoValue"
+      },
+      {
+       "ReadCapacityUnits": {
+        "Ref": "DynamoDBModelTableReadIOPS"
+       },
+       "WriteCapacityUnits": {
+        "Ref": "DynamoDBModelTableWriteIOPS"
+       }
+      }
+     ]
+    },
+    "sseSpecification": {
+     "sseEnabled": false
+    },
+    "streamSpecification": {
+     "streamViewType": "NEW_AND_OLD_IMAGES"
+    },
+    "deletionProtectionEnabled": false,
+    "allowDestructiveGraphqlSchemaUpdates": true,
+    "replaceTableUponGsiUpdate": true,
+    "pointInTimeRecoverySpecification": {
+     "Fn::If": [
+      "ShouldUsePointInTimeRecovery",
+      {
+       "PointInTimeRecoveryEnabled": true
+      },
+      {
+       "Ref": "AWS::NoValue"
+      }
+     ]
+    },
+    "billingMode": {
+     "Fn::If": [
+      "ShouldUsePayPerRequestBilling",
+      "PAY_PER_REQUEST",
+      {
+       "Ref": "AWS::NoValue"
+      }
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/BookmarkTable/Default/Default"
+   }
+  },
+  "BookmarkIAMRole09D3FBCA": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "appsync.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Policies": [
+     {
+      "PolicyDocument": {
+       "Statement": [
+        {
+         "Action": [
+          "dynamodb:BatchGetItem",
+          "dynamodb:BatchWriteItem",
+          "dynamodb:PutItem",
+          "dynamodb:DeleteItem",
+          "dynamodb:GetItem",
+          "dynamodb:Scan",
+          "dynamodb:Query",
+          "dynamodb:UpdateItem",
+          "dynamodb:ConditionCheckItem",
+          "dynamodb:DescribeTable",
+          "dynamodb:GetRecords",
+          "dynamodb:GetShardIterator"
+         ],
+         "Effect": "Allow",
+         "Resource": [
+          {
+           "Fn::Sub": [
+            "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${tablename}",
+            {
+             "tablename": {
+              "Fn::Join": [
+               "",
+               [
+                "Bookmark-",
+                {
+                 "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+                },
+                "-NONE"
+               ]
+              ]
+             }
+            }
+           ]
+          },
+          {
+           "Fn::Sub": [
+            "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${tablename}/*",
+            {
+             "tablename": {
+              "Fn::Join": [
+               "",
+               [
+                "Bookmark-",
+                {
+                 "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+                },
+                "-NONE"
+               ]
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "Version": "2012-10-17"
+      },
+      "PolicyName": "DynamoDBAccess"
+     }
+    ],
+    "RoleName": {
+     "Fn::Join": [
+      "",
+      [
+       "BookmarkIAMRoled7413d-",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "-NONE"
+      ]
+     ]
+    },
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "amplifyData"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/BookmarkIAMRole/Resource"
+   }
+  },
+  "BookmarkDataSource": {
+   "Type": "AWS::AppSync::DataSource",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DynamoDBConfig": {
+     "AwsRegion": {
+      "Ref": "AWS::Region"
+     },
+     "TableName": {
+      "Fn::Select": [
+       1,
+       {
+        "Fn::Split": [
+         "/",
+         {
+          "Fn::Select": [
+           5,
+           {
+            "Fn::Split": [
+             ":",
+             {
+              "Fn::GetAtt": [
+               "BookmarkTable",
+               "TableArn"
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "Name": "BookmarkTable",
+    "ServiceRoleArn": {
+     "Fn::GetAtt": [
+      "BookmarkIAMRole09D3FBCA",
+      "Arn"
+     ]
+    },
+    "Type": "AMAZON_DYNAMODB"
+   },
+   "DependsOn": [
+    "BookmarkIAMRole09D3FBCA"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/BookmarkDataSource/Resource"
+   }
+  },
+  "QuerygetBookmarkpreAuth0FunctionQuerygetBookmarkpreAuth0FunctionAppSyncFunctionAD1C0B37": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetBookmarkpreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ffc597e18023b530e6afcbe02cee647d49550fa9e77bd06f1dee09d8b1be8de3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerygetBookmarkpreAuth0Function/QuerygetBookmarkpreAuth0Function.AppSyncFunction"
+   }
+  },
+  "QuerygetBookmarkauth0FunctionQuerygetBookmarkauth0FunctionAppSyncFunction5E20972E": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/b5e19309383f9e8964a3deca60bb43787960d705db799c21d87e0f0c32127523.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerygetBookmarkauth0Function/QuerygetBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "QuerygetBookmarkpostAuth0FunctionQuerygetBookmarkpostAuth0FunctionAppSyncFunctionADA7E00D": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerygetBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerygetBookmarkpostAuth0Function/QuerygetBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "QueryGetBookmarkDataResolverFnQueryGetBookmarkDataResolverFnAppSyncFunctionDDB19425": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QueryGetBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/08f4d557693d96c1a4efba0f9dc91330e4b19772fd5477c156468843e3d9cb5e.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4c6a2d29f01c6091bd1d9afe16e5849d456c96f17c3b215938c8067399532719.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QueryGetBookmarkDataResolverFn/QueryGetBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "GetBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "getBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "QuerygetBookmarkpreAuth0FunctionQuerygetBookmarkpreAuth0FunctionAppSyncFunctionAD1C0B37",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerygetBookmarkauth0FunctionQuerygetBookmarkauth0FunctionAppSyncFunction5E20972E",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerygetBookmarkpostAuth0FunctionQuerygetBookmarkpostAuth0FunctionAppSyncFunctionADA7E00D",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QueryGetBookmarkDataResolverFnQueryGetBookmarkDataResolverFnAppSyncFunctionDDB19425",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Query\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"getBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "BookmarkTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Query"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/queryGetBookmarkResolver"
+   }
+  },
+  "QuerylistBookmarkspreAuth0FunctionQuerylistBookmarkspreAuth0FunctionAppSyncFunctionFC1D951B": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistBookmarkspreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/3e81312d4c75951808eda9fcd5f854c1925c0b819de0939f09c4fe2eebb190b8.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerylistBookmarkspreAuth0Function/QuerylistBookmarkspreAuth0Function.AppSyncFunction"
+   }
+  },
+  "QuerylistBookmarksauth0FunctionQuerylistBookmarksauth0FunctionAppSyncFunction42438FCB": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistBookmarksauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/b5e19309383f9e8964a3deca60bb43787960d705db799c21d87e0f0c32127523.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerylistBookmarksauth0Function/QuerylistBookmarksauth0Function.AppSyncFunction"
+   }
+  },
+  "QuerylistBookmarkspostAuth0FunctionQuerylistBookmarkspostAuth0FunctionAppSyncFunction9AC9E3FE": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QuerylistBookmarkspostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QuerylistBookmarkspostAuth0Function/QuerylistBookmarkspostAuth0Function.AppSyncFunction"
+   }
+  },
+  "QueryListBookmarksDataResolverFnQueryListBookmarksDataResolverFnAppSyncFunction298DB621": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "QueryListBookmarksDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/9fcbe070ecd3023c5bf5b966fa9584757db9762eef123bad0820bd87591b2174.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/cc01911d0269d4080ea57505dc445dfc315ef7ad85d3d9d4ea1357858bff451d.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/QueryListBookmarksDataResolverFn/QueryListBookmarksDataResolverFn.AppSyncFunction"
+   }
+  },
+  "ListBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "listBookmarks",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "QuerylistBookmarkspreAuth0FunctionQuerylistBookmarkspreAuth0FunctionAppSyncFunctionFC1D951B",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerylistBookmarksauth0FunctionQuerylistBookmarksauth0FunctionAppSyncFunction42438FCB",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QuerylistBookmarkspostAuth0FunctionQuerylistBookmarkspostAuth0FunctionAppSyncFunction9AC9E3FE",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "QueryListBookmarksDataResolverFnQueryListBookmarksDataResolverFnAppSyncFunction298DB621",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Query\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"listBookmarks\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "BookmarkTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Query"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/queryListBookmarksResolver"
+   }
+  },
+  "MutationcreateBookmarkinit0FunctionMutationcreateBookmarkinit0FunctionAppSyncFunctionE887795A": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateBookmarkinit0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/a183ddccbd956316c38ef97177b8f088ef0826f62023323f5ae6053d348ccffc.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationcreateBookmarkinit0Function/MutationcreateBookmarkinit0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateBookmarkpreAuth0FunctionMutationcreateBookmarkpreAuth0FunctionAppSyncFunction5318EDC0": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateBookmarkpreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/39fb35c6f8e8573ffe3a63ba867cf543b05af129a104b387a44f03c3d85da0c3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationcreateBookmarkpreAuth0Function/MutationcreateBookmarkpreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateBookmarkauth0FunctionMutationcreateBookmarkauth0FunctionAppSyncFunction45DE8D67": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/367d2dea9112db0631e012cc53606372e818241a6633582c45bb58b5d85e4261.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationcreateBookmarkauth0Function/MutationcreateBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationcreateBookmarkpostAuth0FunctionMutationcreateBookmarkpostAuth0FunctionAppSyncFunctionDFD303B0": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationcreateBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationcreateBookmarkpostAuth0Function/MutationcreateBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationCreateBookmarkDataResolverFnMutationCreateBookmarkDataResolverFnAppSyncFunction4E32127A": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationCreateBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/af4ce9e03db5b2710efdcc4c8308d87a8fc893655e477f4191fd149b9341de9b.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationCreateBookmarkDataResolverFn/MutationCreateBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "CreateBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "createBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationcreateBookmarkinit0FunctionMutationcreateBookmarkinit0FunctionAppSyncFunctionE887795A",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateBookmarkpreAuth0FunctionMutationcreateBookmarkpreAuth0FunctionAppSyncFunction5318EDC0",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateBookmarkauth0FunctionMutationcreateBookmarkauth0FunctionAppSyncFunction45DE8D67",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationcreateBookmarkpostAuth0FunctionMutationcreateBookmarkpostAuth0FunctionAppSyncFunctionDFD303B0",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationCreateBookmarkDataResolverFnMutationCreateBookmarkDataResolverFnAppSyncFunction4E32127A",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"createBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "BookmarkTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/mutationCreateBookmarkResolver"
+   }
+  },
+  "MutationupdateBookmarkinit0FunctionMutationupdateBookmarkinit0FunctionAppSyncFunctionBAF9A40D": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateBookmarkinit0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/06db846fd14e6fc371f22b12b5545ba8e2dbfeda85d8c8d586c71c282166657b.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationupdateBookmarkinit0Function/MutationupdateBookmarkinit0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateBookmarkpreAuth0FunctionMutationupdateBookmarkpreAuth0FunctionAppSyncFunctionD2EC410A": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateBookmarkpreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/39fb35c6f8e8573ffe3a63ba867cf543b05af129a104b387a44f03c3d85da0c3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationupdateBookmarkpreAuth0Function/MutationupdateBookmarkpreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateBookmarkauth0FunctionMutationupdateBookmarkauth0FunctionAppSyncFunctionFD3D7376": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1f5fed297da9c32ae3af922bf3a38ccf23b956078887d16891ec06c20c64722c.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/64838bad8d454252e306ddb31dd62296364ff671f41fdaf83592c20ecd45f343.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationupdateBookmarkauth0Function/MutationupdateBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationupdateBookmarkpostAuth0FunctionMutationupdateBookmarkpostAuth0FunctionAppSyncFunction2007C412": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationupdateBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationupdateBookmarkpostAuth0Function/MutationupdateBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationUpdateBookmarkDataResolverFnMutationUpdateBookmarkDataResolverFnAppSyncFunctionF6F2B330": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationUpdateBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/474bf0776ec2164a13191d1a0a9e057154931e4918fea5086f49850d02a5371b.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationUpdateBookmarkDataResolverFn/MutationUpdateBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "UpdateBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "updateBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationupdateBookmarkinit0FunctionMutationupdateBookmarkinit0FunctionAppSyncFunctionBAF9A40D",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateBookmarkpreAuth0FunctionMutationupdateBookmarkpreAuth0FunctionAppSyncFunctionD2EC410A",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateBookmarkauth0FunctionMutationupdateBookmarkauth0FunctionAppSyncFunctionFD3D7376",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationupdateBookmarkpostAuth0FunctionMutationupdateBookmarkpostAuth0FunctionAppSyncFunction2007C412",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationUpdateBookmarkDataResolverFnMutationUpdateBookmarkDataResolverFnAppSyncFunctionF6F2B330",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"updateBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "BookmarkTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/mutationUpdateBookmarkResolver"
+   }
+  },
+  "MutationdeleteBookmarkpreAuth0FunctionMutationdeleteBookmarkpreAuth0FunctionAppSyncFunctionACE22DEC": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteBookmarkpreAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/a2c0f8a4d76f659d130c8a445801845ae9d33e5cc2c5ecd610edc272d4bd46e3.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationdeleteBookmarkpreAuth0Function/MutationdeleteBookmarkpreAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationdeleteBookmarkauth0FunctionMutationdeleteBookmarkauth0FunctionAppSyncFunction537C7A4D": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1f5fed297da9c32ae3af922bf3a38ccf23b956078887d16891ec06c20c64722c.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/6257bfd1ef2992bd01df135516c0df15c5ff692f426e0c71c93960be8f8c81df.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationdeleteBookmarkauth0Function/MutationdeleteBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "MutationdeleteBookmarkpostAuth0FunctionMutationdeleteBookmarkpostAuth0FunctionAppSyncFunction770DE6F4": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationdeleteBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationdeleteBookmarkpostAuth0Function/MutationdeleteBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "MutationDeleteBookmarkDataResolverFnMutationDeleteBookmarkDataResolverFnAppSyncFunctionCF6C39A3": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Fn::GetAtt": [
+      "BookmarkDataSource",
+      "Name"
+     ]
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "MutationDeleteBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/4f7907d1209a2c9953a0c053df402c634e359546d70c7cc5c2e8e21ea734880f.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/f4a52b72209a9dfa197b5e7367a5c378c5bb86de6e29ddd9e48b49a3fe54b249.vtl"
+    }
+   },
+   "DependsOn": [
+    "BookmarkDataSource"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/MutationDeleteBookmarkDataResolverFn/MutationDeleteBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "DeleteBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "deleteBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteBookmarkpreAuth0FunctionMutationdeleteBookmarkpreAuth0FunctionAppSyncFunctionACE22DEC",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteBookmarkauth0FunctionMutationdeleteBookmarkauth0FunctionAppSyncFunction537C7A4D",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationdeleteBookmarkpostAuth0FunctionMutationdeleteBookmarkpostAuth0FunctionAppSyncFunction770DE6F4",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "MutationDeleteBookmarkDataResolverFnMutationDeleteBookmarkDataResolverFnAppSyncFunctionCF6C39A3",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Mutation\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"deleteBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Fn::GetAtt": [
+                 "BookmarkTable",
+                 "TableArn"
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Mutation"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/mutationDeleteBookmarkResolver"
+   }
+  },
+  "SubscriptiononCreateBookmarkauth0FunctionSubscriptiononCreateBookmarkauth0FunctionAppSyncFunctionF4218F5A": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononCreateBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ba02e7c1690152b12072e4f476fba2abbb138ea0b0aba433b0676ffcff949e08.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononCreateBookmarkauth0Function/SubscriptiononCreateBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononCreateBookmarkpostAuth0FunctionSubscriptiononCreateBookmarkpostAuth0FunctionAppSyncFunction826F022C": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononCreateBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononCreateBookmarkpostAuth0Function/SubscriptiononCreateBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnCreateBookmarkDataResolverFnSubscriptionOnCreateBookmarkDataResolverFnAppSyncFunction7AAF1DD3": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnCreateBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptionOnCreateBookmarkDataResolverFn/SubscriptionOnCreateBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononCreateBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onCreateBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononCreateBookmarkauth0FunctionSubscriptiononCreateBookmarkauth0FunctionAppSyncFunctionF4218F5A",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononCreateBookmarkpostAuth0FunctionSubscriptiononCreateBookmarkpostAuth0FunctionAppSyncFunction826F022C",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnCreateBookmarkDataResolverFnSubscriptionOnCreateBookmarkDataResolverFnAppSyncFunction7AAF1DD3",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onCreateBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/subscriptionOnCreateBookmarkResolver"
+   }
+  },
+  "SubscriptiononUpdateBookmarkauth0FunctionSubscriptiononUpdateBookmarkauth0FunctionAppSyncFunction21AB9855": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononUpdateBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ba02e7c1690152b12072e4f476fba2abbb138ea0b0aba433b0676ffcff949e08.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononUpdateBookmarkauth0Function/SubscriptiononUpdateBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononUpdateBookmarkpostAuth0FunctionSubscriptiononUpdateBookmarkpostAuth0FunctionAppSyncFunctionAFF71204": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononUpdateBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononUpdateBookmarkpostAuth0Function/SubscriptiononUpdateBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnUpdateBookmarkDataResolverFnSubscriptionOnUpdateBookmarkDataResolverFnAppSyncFunctionFA75E706": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnUpdateBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptionOnUpdateBookmarkDataResolverFn/SubscriptionOnUpdateBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononUpdateBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onUpdateBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononUpdateBookmarkauth0FunctionSubscriptiononUpdateBookmarkauth0FunctionAppSyncFunction21AB9855",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononUpdateBookmarkpostAuth0FunctionSubscriptiononUpdateBookmarkpostAuth0FunctionAppSyncFunctionAFF71204",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnUpdateBookmarkDataResolverFnSubscriptionOnUpdateBookmarkDataResolverFnAppSyncFunctionFA75E706",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onUpdateBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/subscriptionOnUpdateBookmarkResolver"
+   }
+  },
+  "SubscriptiononDeleteBookmarkauth0FunctionSubscriptiononDeleteBookmarkauth0FunctionAppSyncFunctionF515E96C": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononDeleteBookmarkauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/ba02e7c1690152b12072e4f476fba2abbb138ea0b0aba433b0676ffcff949e08.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononDeleteBookmarkauth0Function/SubscriptiononDeleteBookmarkauth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptiononDeleteBookmarkpostAuth0FunctionSubscriptiononDeleteBookmarkpostAuth0FunctionAppSyncFunctionC1DE8CD2": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptiononDeleteBookmarkpostAuth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/c1721bcd774e27c514d3454b5be4f9bdd094c0161b57ddf053d618e3b0086a77.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptiononDeleteBookmarkpostAuth0Function/SubscriptiononDeleteBookmarkpostAuth0Function.AppSyncFunction"
+   }
+  },
+  "SubscriptionOnDeleteBookmarkDataResolverFnSubscriptionOnDeleteBookmarkDataResolverFnAppSyncFunctionD7AA4F57": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "SubscriptionOnDeleteBookmarkDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/fe3c43ada4b9d681a5e2312663ef7a73386424d73b73e51f8e2e9d4b50f7c502.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/e0cff47fb007f0bbf2a4e43ca256d6aa7ec109821769fd79fa7c5e83f0e7f9fc.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/SubscriptionOnDeleteBookmarkDataResolverFn/SubscriptionOnDeleteBookmarkDataResolverFn.AppSyncFunction"
+   }
+  },
+  "SubscriptiononDeleteBookmarkResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "onDeleteBookmark",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononDeleteBookmarkauth0FunctionSubscriptiononDeleteBookmarkauth0FunctionAppSyncFunctionF515E96C",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptiononDeleteBookmarkpostAuth0FunctionSubscriptiononDeleteBookmarkpostAuth0FunctionAppSyncFunctionC1DE8CD2",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "SubscriptionOnDeleteBookmarkDataResolverFnSubscriptionOnDeleteBookmarkDataResolverFnAppSyncFunctionD7AA4F57",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Subscription\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"onDeleteBookmark\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Subscription"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/subscriptionOnDeleteBookmarkResolver"
+   }
+  },
+  "BookmarkOwnerDataResolverFnBookmarkOwnerDataResolverFnAppSyncFunction6DC90DB0": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "BookmarkOwnerDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/041534e5fd916595f752318f161512d7c7f83b9f2cf32d0f0be381c12253ff68.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/064303962e481067b44300212516363b99aaee539b6bafaf756fdd83ff0b60f0.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/BookmarkOwnerDataResolverFn/BookmarkOwnerDataResolverFn.AppSyncFunction"
+   }
+  },
+  "BookmarkownerResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "owner",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "BookmarkOwnerDataResolverFnBookmarkOwnerDataResolverFnAppSyncFunction6DC90DB0",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Bookmark\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"owner\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"NONE\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Bookmark"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/bookmarkOwnerResolver"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WOwWrDMAyGn6V3R2tTKOy4puy4jWT3othKcJPIwZJbSsi7j6SjY6dfH/qQ/hzy3QG2G7xJZl2X9b6G6YNEyVWKtjNFw18YcSCluEAR2Hn1gU1JElK0ZIokGoY/bPg5403Ok7szDsHV8I11T0cUMh4HmMrQP+zQ02xwHOXOFqbTqp/qEypWz5P/6T2xXUoUgRvfpohro9/P/ZXibGR/RhFSgbcljOzhmGxHuhSYF/cz6ZjUrOtKsfXczoaDI7jIyzXfwu4VDpuLeJ/FxOoHgvKRP6H25Ac2AQAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/Bookmark/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "GetAttBookmarkTableStreamArn": {
+   "Description": "Your DynamoDB table StreamArn.",
+   "Value": {
+    "Fn::GetAtt": [
+     "BookmarkTable",
+     "TableStreamArn"
+    ]
+   },
+   "Export": {
+    "Name": {
+     "Fn::Join": [
+      ":",
+      [
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "GetAtt:BookmarkTable:StreamArn"
+      ]
+     ]
+    }
+   }
+  },
+  "GetAttBookmarkTableName": {
+   "Description": "Your DynamoDB table name.",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "Bookmark-",
+      {
+       "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+      },
+      "-NONE"
+     ]
+    ]
+   },
+   "Export": {
+    "Name": {
+     "Fn::Join": [
+      ":",
+      [
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "GetAtt:BookmarkTable:Name"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

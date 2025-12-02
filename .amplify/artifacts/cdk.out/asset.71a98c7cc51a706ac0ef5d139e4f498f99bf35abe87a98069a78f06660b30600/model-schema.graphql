@@ -1,0 +1,85 @@
+type Profile @model @auth(rules: [{allow: owner, ownerField: "owner"}])
+{
+  id: String! @primaryKey
+  point: Int
+  userId: String
+  name: String
+  email: String
+  organization: String
+}
+
+type Reward @model @auth(rules: [{allow: owner, ownerField: "owner"}])
+{
+  id: String! @primaryKey
+  point: Int
+  userId: String
+  classId: String
+}
+
+type Class @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  name: String!
+  description: String
+  image: String
+  class_flag: Int
+  courseId: ID
+  url: String
+  transcript: String
+  comments: String
+  author: String
+  subtitle: String
+  course: Course @belongsTo(references: ["courseId"])
+}
+
+type Course @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  name: String!
+  classes: [Class] @hasMany(references: ["courseId"])
+}
+
+type Comment @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  classId: String
+  content: String
+  commentVersion: String
+}
+
+type Bookmark @model @auth(rules: [{allow: owner, ownerField: "owner"}])
+{
+  id: ID! @primaryKey
+  userId: String
+  classId: String
+  createdAt: AWSDateTime
+}
+
+type BedrockResponse @aws_cognito_user_pools
+{
+  body: String
+  error: String
+}
+
+type StepFunctionResponse @aws_cognito_user_pools
+{
+  executionArn: String
+  status: String
+  output: String
+  error: String
+}
+
+type BedrockAgentResponse @aws_cognito_user_pools
+{
+  response: String
+  traces: [String]
+}
+
+type Mutation {
+  stepFunction(action: String!, videoKey: String, bucketName: String, transcriptionKey: String, summarizedTextFileKey: String, languages: [String], executionArn: String): StepFunctionResponse @aws_cognito_user_pools
+}
+
+type Query {
+  askBedrock(messages: String!, system: String): BedrockResponse @aws_cognito_user_pools
+  searchWithAgent(query: String!, sessionId: String): BedrockAgentResponse @function(name: "FnSearchWithAgent") @auth(rules: [{allow: private}])
+}

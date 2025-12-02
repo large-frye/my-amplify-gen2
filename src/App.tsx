@@ -7,6 +7,7 @@ import "./styles/app.scss";
 import ProfilePage from './pages/profile.tsx';
 import Catalog from "./pages/catalog.tsx";
 import AgentSearch from "./pages/agent-search.tsx";
+import Bookmarks from "./pages/Bookmarks.tsx";
 import { Authenticator } from "@aws-amplify/ui-react";
 import { Amplify } from 'aws-amplify';
 import outputs from '../amplify_outputs.json';
@@ -21,7 +22,7 @@ import {
 
 Amplify.configure(outputs);
 
-const HOME_PATH = "/proxy/5173/absproxy/5173";
+const HOME_PATH = "/";
 
 interface WorkshopAppProps {
   signOut?: () => void;
@@ -72,6 +73,10 @@ const WorkshopApp = ({ signOut, user = defaultUser }: WorkshopAppProps) => {
               path="/profile"
               element={signOut ? <ProfilePage {...getProfileProps(user)} /> : <Navigate to={HOME_PATH} replace />}
             />
+            <Route
+              path="/bookmarks"
+              element={signOut ? <Bookmarks /> : <Navigate to={HOME_PATH} replace />}
+            />
 
             <Route path="*" element={<Navigate to={HOME_PATH} replace />} />
           </Routes>
@@ -83,17 +88,17 @@ const WorkshopApp = ({ signOut, user = defaultUser }: WorkshopAppProps) => {
 
 export default function App() {
   // This parameter will be used in the workshop
-  const signOut = undefined;
-  const user = defaultUser;
+  // const signOut = undefined;
+  // const user = defaultUser;
 
   return (
-    // <Authenticator>
-    //   {({ signOut, user }) => (
+    <Authenticator>
+      {({ signOut, user }) => (
         <WorkshopApp
           signOut={signOut}
           user={user ? convertAuthToUserType(user) : defaultUser}
         />
-    //   )}
-    // </Authenticator>
+      )}
+    </Authenticator>
   );
 }

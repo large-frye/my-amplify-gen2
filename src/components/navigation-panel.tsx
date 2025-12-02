@@ -18,6 +18,7 @@ export default function NavigationPanel() {
       { type: "link", text: "🏠 Home", href: "/" },
       { type: "link", text: "👤 Profile", href: "/profile" },
       { type: "link", text: "📚 Catalog", href: "/catalog" },
+      { type: "link", text: "⭐ Bookmarks", href: "/bookmarks" },
       { type: "link", text: "🧠 Search", href: "/agent-search" }
     ];
 

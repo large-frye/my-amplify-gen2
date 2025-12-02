@@ -1,0 +1,595 @@
+{
+ "Resources": {
+  "Courseclassesauth0FunctionCourseclassesauth0FunctionAppSyncFunctionF181873F": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "Courseclassesauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1e2206b78fa83f8ab57cc10241e77d050c6e8436d6fca143f98b9e04ed784964.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/Courseclassesauth0Function/Courseclassesauth0Function.AppSyncFunction"
+   }
+  },
+  "CourseClassesDataResolverFnCourseClassesDataResolverFnAppSyncFunction69B61287": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassNestedStackClassNestedStackResource6457B8C1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassDataSource0ACE15E3Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "CourseClassesDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/8d5cca35038b6504db53d1d5e4aab00632d451c249f477e256c1dd1b683c20fc.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/49e7a1f2fb4c809b82bed6b0242a2a3bcfa2c5276ebd2539ff330fee36f8fe18.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/CourseClassesDataResolverFn/CourseClassesDataResolverFn.AppSyncFunction"
+   }
+  },
+  "CourseclassesResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "classes",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "Courseclassesauth0FunctionCourseclassesauth0FunctionAppSyncFunctionF181873F",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "CourseClassesDataResolverFnCourseClassesDataResolverFnAppSyncFunction69B61287",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Course\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"classes\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassNestedStackClassNestedStackResource6457B8C1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassTableD0920A6ETableArn"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Course"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/courseClassesResolver"
+   }
+  },
+  "Classcourseauth0FunctionClasscourseauth0FunctionAppSyncFunction6DEC566E": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "Classcourseauth0Function",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/1e2206b78fa83f8ab57cc10241e77d050c6e8436d6fca143f98b9e04ed784964.vtl"
+    },
+    "ResponseMappingTemplate": "$util.toJson({})"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/Classcourseauth0Function/Classcourseauth0Function.AppSyncFunction"
+   }
+  },
+  "ClassCourseDataResolverFnClassCourseDataResolverFnAppSyncFunction54604EAF": {
+   "Type": "AWS::AppSync::FunctionConfiguration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "DataSourceName": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseNestedStackCourseNestedStackResource2C925F22Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseCourseDataSourceAE0141E8Name"
+    },
+    "FunctionVersion": "2018-05-29",
+    "Name": "ClassCourseDataResolverFn",
+    "RequestMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/98ac94200e58c78820026bfe0b5421081d00eb726661c61a4013c2818440dedb.vtl"
+    },
+    "ResponseMappingTemplateS3Location": {
+     "Fn::Sub": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}/dcb70e4856bc9a423e02b8b9e9c2ab3f71479784572d4c04a02d1f5b61a9f9ac.vtl"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/ClassCourseDataResolverFn/ClassCourseDataResolverFn.AppSyncFunction"
+   }
+  },
+  "ClasscourseResolver": {
+   "Type": "AWS::AppSync::Resolver",
+   "Properties": {
+    "ApiId": {
+     "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+    },
+    "FieldName": "course",
+    "Kind": "PIPELINE",
+    "PipelineConfig": {
+     "Functions": [
+      {
+       "Fn::GetAtt": [
+        "Classcourseauth0FunctionClasscourseauth0FunctionAppSyncFunction6DEC566E",
+        "FunctionId"
+       ]
+      },
+      {
+       "Fn::GetAtt": [
+        "ClassCourseDataResolverFnClassCourseDataResolverFnAppSyncFunction54604EAF",
+        "FunctionId"
+       ]
+      }
+     ]
+    },
+    "RequestMappingTemplate": {
+     "Fn::Join": [
+      "",
+      [
+       "$util.qr($ctx.stash.put(\"typeName\", \"Class\"))\n$util.qr($ctx.stash.put(\"fieldName\", \"course\"))\n$util.qr($ctx.stash.put(\"conditions\", []))\n$util.qr($ctx.stash.put(\"metadata\", {}))\n$util.qr($ctx.stash.metadata.put(\"dataSourceType\", \"AMAZON_DYNAMODB\"))\n$util.qr($ctx.stash.metadata.put(\"apiId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"connectionAttributes\", {}))\n$util.qr($ctx.stash.put(\"tableName\", \"",
+       {
+        "Fn::Select": [
+         1,
+         {
+          "Fn::Split": [
+           "/",
+           {
+            "Fn::Select": [
+             5,
+             {
+              "Fn::Split": [
+               ":",
+               {
+                "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseNestedStackCourseNestedStackResource2C925F22Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseCourseTable982DC9F2TableArn"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"authRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"unauthRole\", \"arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":sts::",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":assumed-role/",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref"
+       },
+       "/CognitoIdentityCredentials\"))\n$util.qr($ctx.stash.put(\"identityPoolId\", \"",
+       {
+        "Ref": "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref"
+       },
+       "\"))\n$util.qr($ctx.stash.put(\"adminRoles\", []))\n$util.toJson({})"
+      ]
+     ]
+    },
+    "ResponseMappingTemplate": "$util.toJson($ctx.prev.result)",
+    "TypeName": "Class"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/classCourseResolver"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/yXMPQqDQBBA4bOkXyf+gJAyCilT6AFkso6yambFmVWCePdgUn285qWQJjnEF9wksu0YTe4F+5NEqa0V7Whwk2aXrEERUoH7iZEMimBH0gKFDM6zfNjCXnb8CGzVeS49d64PC55hyo4rEj+ttByH+T1qxd5xfxj2LcEg1zWNIblBfhnEuWgJrO5NUP39AoAujcanAAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "amplify-amplifyvitereacttemplate-ubuntu-sandbox-174682abcf/data/amplifyData/ConnectionStack/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPI6769AE53ApiId": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataGraphQLAPINONEDS95891605Name": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassNestedStackClassNestedStackResource6457B8C1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassDataSource0ACE15E3Name": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassNestedStackClassNestedStackResource6457B8C1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataClassClassTableD0920A6ETableArn": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthauthenticatedUserRole228243E6Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthunauthenticatedUserRole2D34F809Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthNestedStackauthNestedStackResourceFF7655F1Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfauthamplifyAuthIdentityPool0EE87588Ref": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseNestedStackCourseNestedStackResource2C925F22Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseCourseDataSourceAE0141E8Name": {
+   "Type": "String"
+  },
+  "referencetoamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseNestedStackCourseNestedStackResource2C925F22Outputsamplifyamplifyvitereacttemplateubuntusandbox174682abcfdataamplifyDataCourseCourseTable982DC9F2TableArn": {
+   "Type": "String"
+  }
+ }
+}

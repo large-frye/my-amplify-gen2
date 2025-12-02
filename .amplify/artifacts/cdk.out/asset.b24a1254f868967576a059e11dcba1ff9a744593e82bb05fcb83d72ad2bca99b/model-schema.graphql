@@ -1,0 +1,58 @@
+type Profile @model @auth(rules: [{allow: owner, ownerField: "owner"}])
+{
+  id: String! @primaryKey
+  point: Int
+  userId: String
+  name: String
+  email: String
+  organization: String
+}
+
+type Reward @model @auth(rules: [{allow: owner, ownerField: "owner"}])
+{
+  id: String! @primaryKey
+  point: Int
+  userId: String
+  classId: String
+}
+
+type Class @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  name: String!
+  description: String
+  image: String
+  class_flag: Int
+  courseId: ID
+  url: String
+  transcript: String
+  comments: String
+  author: String
+  subtitle: String
+  course: Course @belongsTo(references: ["courseId"])
+}
+
+type Course @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  name: String!
+  classes: [Class] @hasMany(references: ["courseId"])
+}
+
+type Comment @model @auth(rules: [{allow: private}])
+{
+  id: ID! @primaryKey
+  classId: String
+  content: String
+  commentVersion: String
+}
+
+type BedrockResponse @aws_cognito_user_pools
+{
+  body: String
+  error: String
+}
+
+type Query {
+  askBedrock(messages: String!, system: String): BedrockResponse @aws_cognito_user_pools
+}

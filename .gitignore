@@ -13,10 +13,4 @@ dist/
 # Git files
 .github/*
 
-# Amplify
-.amplify/
-amplify/
-amplify_outputs*
-amplifyconfiguration*
-amplify_outputs.json
-amplify/.DS_Store
+# amplify
